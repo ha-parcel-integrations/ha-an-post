@@ -7,7 +7,7 @@ from homeassistant.exceptions import ServiceValidationError
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.an_post.api import AnPostApiError
+from custom_components.an_post.api import AnPostApiError, AnPostAuthError
 from custom_components.an_post.const import (
     CONF_DELIVERED_FILTER_AMOUNT,
     CONF_DELIVERED_FILTER_TYPE,
@@ -247,18 +247,46 @@ async def test_a_rejected_watchlist_add_stores_nothing(hass):
     assert entry.runtime_data.coordinator.contents_store.get(UNLISTED) is None
 
 
-async def test_untrack_parcel_drops_the_contents(hass):
+async def test_untrack_parcel_drops_the_contents_without_a_poll(hass):
     entry = await _setup(hass)
     await _call(
         hass, "update_contents", {"tracking_code": ACTIVE_CODE, "contents": "Socks"}
     )
-    with patch(f"{CLIENT}.async_remove_from_watchlist", new=AsyncMock()):
+    assert _contents(entry) == "Socks"
+    with (
+        patch(f"{CLIENT}.async_remove_from_watchlist", new=AsyncMock()),
+        patch(f"{CLIENT}.async_get_parcels", new=AsyncMock()) as poll,
+    ):
         await _call(
             hass,
             "untrack_parcel",
             {"config_entry_id": entry.entry_id, "tracking_code": ACTIVE_CODE},
         )
+        poll.assert_not_called()
     assert entry.runtime_data.coordinator.contents_store.get(ACTIVE_CODE) is None
+    assert _contents(entry) is None
+
+
+@pytest.mark.parametrize("error", [AnPostAuthError("401"), AnPostApiError("500")])
+async def test_a_failed_untrack_keeps_the_contents(hass, error):
+    entry = await _setup(hass)
+    await _call(
+        hass, "update_contents", {"tracking_code": ACTIVE_CODE, "contents": "Socks"}
+    )
+    with (
+        patch(
+            f"{CLIENT}.async_remove_from_watchlist",
+            new=AsyncMock(side_effect=error),
+        ),
+        pytest.raises(ServiceValidationError),
+    ):
+        await _call(
+            hass,
+            "untrack_parcel",
+            {"config_entry_id": entry.entry_id, "tracking_code": ACTIVE_CODE},
+        )
+    assert entry.runtime_data.coordinator.contents_store.get(ACTIVE_CODE) == "Socks"
+    assert _contents(entry) == "Socks"
 
 
 # --- routing across accounts ------------------------------------------------

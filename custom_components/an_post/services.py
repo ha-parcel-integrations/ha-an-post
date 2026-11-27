@@ -112,7 +112,6 @@ def async_setup_services(hass: HomeAssistant) -> None:
     async def _untrack(call: ServiceCall) -> None:
         tracking_code = normalize_tracking_code(call.data[CONF_TRACKING_CODE])
         entry = _resolve_entry(hass, call.data[CONF_CONFIG_ENTRY_ID])
-        entry.runtime_data.coordinator.contents_store.async_set(tracking_code, None)
         client = entry.runtime_data.client
         try:
             await client.async_remove_from_watchlist(tracking_code)
@@ -124,6 +123,12 @@ def async_setup_services(hass: HomeAssistant) -> None:
             raise ServiceValidationError(
                 f"An Post rejected the request: {err}"
             ) from err
+
+        # Only after An Post accepted the removal: a failed one leaves the
+        # parcel on the watchlist, so its text has to stay.
+        coordinator = entry.runtime_data.coordinator
+        if coordinator.contents_store.async_set(tracking_code, None):
+            coordinator.async_reapply_contents()
 
     async def _update_contents(call: ServiceCall) -> None:
         code = normalize_code(call.data[CONF_TRACKING_CODE])
