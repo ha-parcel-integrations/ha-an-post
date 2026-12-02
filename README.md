@@ -50,6 +50,7 @@ A custom Home Assistant integration that tracks your [An Post](https://www.anpos
 
 - An [An Post](https://www.anpost.com) account (the same login as the website or the *Track & Manage* app)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -64,6 +65,7 @@ Or click the button below to open it directly in the Marketplace:
 ### Manual
 
 Copy `custom_components/an_post` into your `config/custom_components/` folder and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
