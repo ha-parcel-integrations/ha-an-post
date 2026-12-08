@@ -31,10 +31,15 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
+_PASSWORD_SELECTOR = selector.TextSelector(
+    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+)
+
+
 # An Post logs in with the account's own e-mail address (Gigya ``loginID``)
 # and password.
 _USER_SCHEMA = vol.Schema(
-    {vol.Required(CONF_EMAIL): str, vol.Required(CONF_PASSWORD): str}
+    {vol.Required(CONF_EMAIL): str, vol.Required(CONF_PASSWORD): _PASSWORD_SELECTOR}
 )
 
 
