@@ -248,7 +248,7 @@ def _parse_wire_datetime(value: Any, *, field: str) -> datetime | None:
 
     The API emits ``yyyy-MM-dd'T'HH:mm:ss`` — no timezone, no fractional
     seconds (APK-confirmed, ``Locale.ENGLISH``). A value that does not match
-    this exact shape self-reports once (pre-1.0: the format is confirmed from
+    this exact shape self-reports once (the format is confirmed from
     the app but has never been seen on a populated parcel) and is dropped
     rather than guessed at.
     """

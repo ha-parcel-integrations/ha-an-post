@@ -19,7 +19,7 @@ you act in one of these areas:
 |---|---|
 | touch entities, sensors, config/options flow, coordinator, diagnostics, translations | *Home Assistant developer docs* (its table points on to the canonical HA page — don't rely on memory) |
 | add/rename a parcel field, a `ParcelStatus`, or a bus event; change the sort/first-refresh; touch unmapped-status logging | *Parcel contract* — exact key set, units, sort, events + suppression; `test_parcels.py::test_normalize_publishes_exactly_the_canonical_keys` guards the key set |
-| ship anything while below 1.0.0 (unconfirmed data) | *Pre-1.0 releases* — one-shot WARNINGs for every guessed shape/code |
+| ship anything that rests on unconfirmed data | *Unconfirmed data* — one-shot WARNINGs for every guessed shape/code |
 | consider "fixing" a lint/pattern the skill flags (inline client, sync requests) | *Deliberate skill divergences* — likely intentional, don't re-flag |
 | commit, bump, tag, release, or write release notes; add a feature without a test | *Workflow / Commits / Versioning / Testing* |
 
@@ -97,7 +97,7 @@ not duplicate them here; this file is HA-integration decisions only.
 - **Naive timestamps are anchored to `Europe/Dublin`, not UTC.** An Post's
   wire format (`yyyy-MM-dd'T'HH:mm:ss`) carries no offset at all. `_DUBLIN`/`_WIRE_DATETIME_FORMAT` are
   resolved/defined at import, never in the event loop. A value that does not
-  match that exact shape self-reports once (pre-1.0: the format has never been
+  match that exact shape self-reports once (the format has never been
   seen on a populated parcel) and the field
   is dropped rather than guessed at.
 - **`estimatedDeliveryDateTime` is a single moment, never a window** — An
@@ -123,7 +123,7 @@ not duplicate them here; this file is HA-integration decisions only.
   collected). `weight` / `dimensions` are always `None` — the API exposes
   neither. Reflected in `const.py`'s `CAPABILITIES` (feeds the docs site's
   comparison table) — keep the two in agreement if that ever changes.
-- **Pre-1.0 self-reporting**, since no *populated* body has ever been
+- **Self-reporting**, since no *populated* body has ever been
   seen (the test account had no parcel): a
   one-shot WARNING with the issue-template link fires the first time a real
   `trackingItems` item carries a field outside `_EXPECTED_ITEM_FIELDS`
