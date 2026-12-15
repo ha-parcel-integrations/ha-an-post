@@ -59,7 +59,7 @@ PENDING_CAPABILITIES = frozenset({"history", "pickup_point"})
 # --- Gigya (SAP Customer Data Cloud) auth chain ---------------------------
 # An Post authenticates through Gigya, not through my-deliveries-api itself.
 # ``GIGYA_API_KEY`` is a public Gigya *site* key (ships in anpost.com's own
-# JS) — the Canada Post client_id class, not a secret. Nothing else in the
+# JS). Nothing else in the
 # chain is shared: the user brings their own e-mail + password.
 GIGYA_HOST = "https://identity.anpost.com"
 GIGYA_API_KEY = "4_-hnpKBjR2UeyQkTv_-11Pw"
@@ -136,5 +136,5 @@ STAGGER_MINUTES = 7
 # response's own envelope has never been captured (research recovered the
 # item fields from the app's models, not a live detail call). Building the
 # opt-in enrichment against a guessed envelope risks silently wrong history —
-# a toggle that can never safely populate is worse than no toggle (see
-# ha-budbee). Revisit once a real detail response is seen.
+# a toggle that can never safely populate is worse than no toggle.
+# Revisit once a real detail response is seen.

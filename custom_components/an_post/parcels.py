@@ -51,10 +51,9 @@ _WIRE_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S"
 # reused verbatim, each event's ``webCategoryId``). Corrected against the
 # canonical ``ParcelStatus`` enum: the carrier's own labels ("Customs",
 # "Delivery attempted") are not canonical values, so each folds into the
-# nearest of the eight. "Customs" -> IN_TRANSIT mirrors how every other suite
-# carrier treats a bare customs-clearance category (still moving through the
-# network, not a problem on its own) — see ha-dhl-nl / ha-swiss-post /
-# ha-oesterreichische-post. An Post's own vocabulary has no locker/"ready for
+# nearest of the eight. "Customs" -> IN_TRANSIT because a bare
+# customs-clearance category is still moving through the network, not a
+# problem on its own. An Post's own vocabulary has no locker/"ready for
 # collection" category, so AT_PICKUP_POINT is never produced by this map.
 _CATEGORY_STATUS: dict[int, ParcelStatus] = {
     0: ParcelStatus.IN_TRANSIT,  # In transit

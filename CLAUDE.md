@@ -70,9 +70,8 @@ not duplicate them here; this file is HA-integration decisions only.
 - **The item-level status map is corrected against the canonical enum, not
   copied from An Post's own labels.** An Post's `lastTrackingEventCategoryId`
   taxonomy has "Customs" and "Delivery attempted" categories that are not
-  `ParcelStatus` values — "Customs" folds into `IN_TRANSIT` (mirrors
-  ha-dhl-nl / ha-swiss-post / ha-oesterreichische-post's treatment of a bare
-  customs-clearance status: still moving through the network, not a problem
+  `ParcelStatus` values — "Customs" folds into `IN_TRANSIT` (a bare
+  customs-clearance status is still moving through the network, not a problem
   on its own) and "Delivery attempted" folds into `PROBLEM`. **An Post's own
   vocabulary has no locker/"ready for collection" category and the payload
   carries no pickup-point name/location field** — `pickup_point` is always
@@ -91,8 +90,7 @@ not duplicate them here; this file is HA-integration decisions only.
   response's envelope has never been captured live (research recovered the
   item fields from the app's Moshi models, not a real detail call). Building
   the enrichment against a guessed envelope risks silently wrong history —
-  see ha-budbee for the same call ("a toggle that can never safely populate
-  is worse than no toggle"). `history` is always `None`. Revisit once a real
+  a toggle that can never safely populate is worse than no toggle. `history` is always `None`. Revisit once a real
   detail response is seen and its top-level shape is confirmed.
 - **Naive timestamps are anchored to `Europe/Dublin`, not UTC.** An Post's
   wire format (`yyyy-MM-dd'T'HH:mm:ss`) carries no offset at all. `_DUBLIN`/`_WIRE_DATETIME_FORMAT` are
