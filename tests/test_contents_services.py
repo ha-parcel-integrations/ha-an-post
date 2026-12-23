@@ -4,6 +4,8 @@ from unittest.mock import AsyncMock, patch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.event import async_track_state_change_event
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -450,3 +452,29 @@ async def test_contents_survive_reapply_and_poll_for_a_parcel_without_a_barcode(
         await coordinator.async_refresh()
     assert by_barcode() == {False: None, True: "Socks"}
     assert coordinator.known_codes == {ACTIVE_CODE}
+
+
+async def test_a_contents_change_reaches_the_list_sensor(hass):
+    """The sensor publishes the parcel dicts themselves, so they must be new."""
+    entry = await _setup(hass)
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "sensor", DOMAIN, f"{entry.entry_id}_incoming_parcels"
+    )
+    changes = []
+    async_track_state_change_event(hass, entity_id, changes.append)
+
+    await _call(
+        hass,
+        "update_contents",
+        {"tracking_code": ACTIVE_CODE, "contents": "Running shoes"},
+    )
+
+    def listed(state):
+        parcel = next(
+            p for p in state.attributes["parcels"] if p["barcode"] == ACTIVE_CODE
+        )
+        return parcel["contents"]
+
+    assert len(changes) == 1
+    assert listed(changes[0].data["old_state"]) is None
+    assert listed(changes[0].data["new_state"]) == "Running shoes"
