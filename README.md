@@ -120,25 +120,25 @@ Standard HA removal applies: **Settings → Devices & Services → An Post → �
 
 ## Sensors
 
-The integration creates one device per An Post account, named **`An Post (<your-email>)`**. With multiple accounts each gets its own device.
+The integration creates one device per An Post account, named **`An Post account`**. With several accounts, rename the devices to tell them apart. Entities created before 1.0.2 keep their old entity IDs.
 
 | Friendly name pattern | Description |
 |---|---|
-| `An Post (account) Incoming parcels` | Number of active tracked parcels, full list under the `parcels` attribute |
-| `An Post (account) Parcel <barcode>` | One per tracked parcel; state is the canonical status, attributes carry the full normalised parcel |
-| `An Post (account) Next delivery` | Earliest expected delivery moment across all active parcels |
-| `An Post (account) En route to pickup point` | Active parcels heading to a pickup point or locker, full list under `parcels` |
-| `An Post (account) Awaiting pickup` | Parcels ready to collect at a pickup point (reads 0 until An Post reports that status) |
-| `An Post (account) Delivered parcels` | Recently delivered parcels (see the retention option) |
-| `An Post (account) Deliveries` | Read-only calendar of expected deliveries, no extra API calls |
-| `An Post (account) Last successful update` | Diagnostic: when An Post was last polled successfully |
+| `An Post account Incoming parcels` | Number of active tracked parcels, full list under the `parcels` attribute |
+| `An Post account Parcel <barcode>` | One per tracked parcel; state is the canonical status, attributes carry the full normalised parcel |
+| `An Post account Next delivery` | Earliest expected delivery moment across all active parcels |
+| `An Post account En route to pickup point` | Active parcels heading to a pickup point or locker, full list under `parcels` |
+| `An Post account Awaiting pickup` | Parcels ready to collect at a pickup point (reads 0 until An Post reports that status) |
+| `An Post account Delivered parcels` | Recently delivered parcels (see the retention option) |
+| `An Post account Deliveries` | Read-only calendar of expected deliveries, no extra API calls |
+| `An Post account Last successful update` | Diagnostic: when An Post was last polled successfully |
 
 A delivered parcel moves from its per-parcel sensor to the delivered sensor automatically.
 
-An **`An Post (account) Deliveries`** calendar entity is also created, showing
+An **`An Post account Deliveries`** calendar entity is also created, showing
 expected delivery dates for active parcels — read-only, no extra API calls.
 
-An **`An Post (account) Refresh`** button entity forces an immediate poll,
+An **`An Post account Refresh`** button entity forces an immediate poll,
 without waiting for the next scheduled interval.
 
 Every parcel exposed on a sensor attribute uses a carrier-agnostic shape:

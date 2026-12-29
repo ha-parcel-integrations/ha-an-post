@@ -15,8 +15,8 @@ add its tracking number to the account's watchlist via the integration's
 then folds it into the regular inbox automatically.
 
 All examples assume a single An Post account. Adjust entity IDs to match
-yours; with more than one account configured, every entity ID carries the
-account name, and the services need a `config_entry_id` to pick which one.
+yours; with more than one account configured, the entity IDs of the
+second one end in `_2` unless you rename them, and the services need a `config_entry_id` to pick which one.
 
 ## Events used in the examples
 
