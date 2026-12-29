@@ -21,14 +21,12 @@ ATTRIBUTION = "Data provided by An Post"
 def build_device_info(entry: ConfigEntry) -> DeviceInfo:
     """Return the DeviceInfo shared by every entity of this account.
 
-    The account identifier is part of the name, so two configured accounts do
-    not produce two indistinguishable devices. Entities inherit it via
-    ``has_entity_name``, yielding names like
-    "An Post (you@example.com) Incoming parcels".
+    The account is left out of the name: every Home Assistant user can read
+    it in friendly names and entity ids, not just admins.
     """
     return DeviceInfo(
         identifiers={(DOMAIN, entry.entry_id)},
-        name=f"An Post ({entry.title})",
+        name="An Post account",
         manufacturer="An Post",
         entry_type=DeviceEntryType.SERVICE,
         configuration_url=CONFIGURATION_URL,

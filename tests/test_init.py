@@ -43,13 +43,13 @@ async def test_setup_and_unload(hass):
 
     assert entry.state is ConfigEntryState.LOADED
 
-    incoming = hass.states.get("sensor.an_post_user_example_test_incoming_parcels")
+    incoming = hass.states.get("sensor.an_post_account_incoming_parcels")
     assert incoming is not None
     assert incoming.state == "1"
 
     # Both pickup sensors are registered even with no pickup parcel.
     for key in ("en_route_to_pickup_point", "awaiting_pickup"):
-        state = hass.states.get(f"sensor.an_post_user_example_test_{key}")
+        state = hass.states.get(f"sensor.an_post_account_{key}")
         assert state is not None
         assert state.state == "0"
 
